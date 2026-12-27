@@ -54,7 +54,7 @@
     const a=localMsgs();a.push({who:user.email,txt:t,at:new Date().toISOString()});localStorage.setItem('nav_msgs',JSON.stringify(a));
     $('chatTxtNav').value='';paintChat();
     try{await sbChatSend(t);toast('Mensagem enviada. Obrigado.');paintChat();}
-    catch(e){toast('Mensagem guardada na sua conta. Envio em breve.');}
+    catch(e){queuePending({tipo:'chat',texto:t,erro:e.message});toast('Mensagem guardada neste aparelho. Envio pendente — tentamos outra vez ao abrir o site.');}
   };
   window.saveBooking=async function(id){
     if(!user||!sbLogado()){pending=()=>flow('svc',id);openAccount('Entre ou crie conta para continuar.');return;}
@@ -62,12 +62,14 @@
     if(!d)return toast('Escolha o dia.');
     if(new Date(d+'T'+t+':00')<=new Date())return toast('Escolha um dia e hora futuros.');
     const rec={type:'Reserva',item:it.name,price:it.price,when:d+' às '+t,who:user.email,barber:$('fBarber').value,note:$('fNote').value};
-    pushRecord(rec);closeSheet();toast(`Reserva confirmada: ${it.name}, ${d} às ${t}.`);
+    pushRecord(rec);closeSheet();
     try{const n=await sbSaveOrder({name:user.name,email:user.email,phone:'',address:'Reserva na loja',pay:'Na loja',
       items:[{nome:'Reserva: '+it.name+' — '+d+' '+t,qty:1,preco:it.price}],total:it.price,
       notes:'Reserva '+d+' '+t+' · Barbeiro: '+rec.barber+(rec.note?' · '+rec.note:'')});
       const a=records();const r=a.find(x=>x.type==='Reserva'&&x.when===rec.when&&x.who===rec.who);if(r){r.num=n;localStorage.setItem('nav_records',JSON.stringify(a));}
-    }catch(e){/* RLS sem slug: registo local mantém-se */}
+      toast(`Reserva confirmada: ${it.name}, ${d} às ${t}.`);
+    }catch(e){queuePending({tipo:'reserva',rec:rec,erro:e.message});
+      toast('Reserva guardada neste aparelho. O envio para a loja ficou pendente — tentamos outra vez ao abrir o site.');}
   };
   window.saveOrder=async function(id){
     if(!user||!sbLogado()){pending=()=>flow('prod',id);openAccount('Entre ou crie conta para continuar.');return;}
@@ -77,10 +79,12 @@
     const del=$('fDel').value.includes('Matola')?250:$('fDel').value.includes('Maputo')?150:0;
     const total=it.price*q+del;
     pushRecord({type:'Encomenda',item:`${it.name} × ${q}`,price:total,when:new Date().toLocaleString('pt-MZ'),who:user.email,del:$('fDel').value});
-    closeSheet();toast('Encomenda registada. Pagamento M-Pesa/e-Mola pendente — confirmamos no chat.');
-    try{await sbSaveOrder({name:user.name,email:user.email,phone:phone,payPhone:phone,address:$('fDel')?rec_del():rec_del(),pay:'M-Pesa/e-Mola',
+    closeSheet();
+    try{await sbSaveOrder({name:user.name,email:user.email,phone:phone,payPhone:phone,address:rec_del(),pay:'M-Pesa/e-Mola',
       items:[{nome:it.name,qty:q,preco:it.price}],total:total,notes:'Entrega: '+delLabel()});
-    }catch(e){}
+      toast('Encomenda registada. Pagamento pendente — confirmamos no chat.');
+    }catch(e){queuePending({tipo:'encomenda',item:it.name,q:q,total:total,phone:phone,erro:e.message});
+      toast('Encomenda guardada neste aparelho. O envio para a loja ficou pendente — tentamos outra vez ao abrir o site.');}
     function delLabel(){return del===250?'Entrega — Matola (250 MT)':del===150?'Entrega — Maputo (150 MT)':'Levantar na loja';}
     function rec_del(){return delLabel();}
   };
@@ -104,4 +108,12 @@
       openSheet(`<div class="body">${html}</div>`);
     }catch(e){toast('E-mail ou senha incorretos.');}
   };
+  function queuePending(x){try{var p=JSON.parse(localStorage.getItem('navalha_sb_pendente')||'[]');p.push(x);localStorage.setItem('navalha_sb_pendente',JSON.stringify(p));}catch(e){}}
+  window.__navQueue=queuePending;
+  (async function flush(){try{var p=JSON.parse(localStorage.getItem('navalha_sb_pendente')||'[]');if(!p.length||!sbLogado())return;
+    var rest=[];for(var x of p){try{if(x.tipo==='chat')await sbChatSend(x.texto);
+      else await sbSaveOrder({name:(user&&user.name)||'',email:(user&&user.email)||sbEmail(),phone:x.phone||'',address:'Pendente',pay:'Pendente',
+        items:[{nome:(x.rec?x.rec.type+' — '+x.rec.item:x.item)||'Pedido',qty:x.q||1,preco:x.total||(x.rec&&x.rec.price)||0}],
+        total:x.total||(x.rec&&x.rec.price)||0,notes:'Reenvio pendente'});}catch(e){rest.push(x)}}
+    localStorage.setItem('navalha_sb_pendente',JSON.stringify(rest));}catch(e){}})();
 })();
