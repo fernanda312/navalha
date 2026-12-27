@@ -261,7 +261,7 @@ html,body{overflow-x:clip}
 .svc>span:last-child{padding:20px 18px 22px}
 .svc:nth-child(even)>span:last-child{padding:20px 18px 22px}
 .svc .go{display:inline-block;margin:10px 0 0}
-.hero::before{content:"";position:absolute;inset:-40px;background:url('img/hero.webp') center/cover;filter:blur(34px) brightness(.32) saturate(.8)}
+.hero::before{content:"";position:absolute;inset:-40px;background:#14100c;filter:blur(34px) brightness(.32) saturate(.8)}
 .hero img{position:relative;z-index:1}
 
 /* máquina a sair ao arrastar a tela — só animação, resto intacto */
@@ -275,7 +275,7 @@ html,body{overflow-x:clip}
 #clipperSoundBtn{position:fixed;right:16px;bottom:18px;z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff2e;background:#00000066;color:#f3e7e8;backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;opacity:.72;transition:.3s;padding:0}
 #clipperSoundBtn:active{transform:scale(.94)}#clipperSoundBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #clipperSoundBtn .waves{opacity:1;transition:.25s}#clipperSoundBtn.muted{opacity:.5}#clipperSoundBtn.muted .waves{opacity:0}#clipperSoundBtn .slash{opacity:0;transition:.25s}#clipperSoundBtn.muted .slash{opacity:1}
-</style></head><body><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="media-1.js"></script><script src="media-2.js"></script><script src="media-3.js"></script><script src="media-4.js"></script><script src="img-swap.js"></script>
+</style><style>img[src^="img/"],img[src^="assets/"]{opacity:0!important}</style><style>#clipperSoundBtn{display:none!important}</style></head><body><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="media-1.js"></script><script src="media-2.js"></script><script src="media-3.js"></script><script src="media-4.js"></script><script src="img-swap.js"></script>
 
 <div class="hero"><img src="img/hero.webp" alt="Fotografia real de cliente negro com fade e barba desenhados">
 <div class="heroTxt"><div class="heroName" aria-label="NAVALHA"><span>N</span><span>A</span><span>V</span><span>A</span><span>L</span><span>H</span><span>A</span></div>
@@ -439,8 +439,8 @@ document.querySelectorAll('#svcGrid .reveal,#prodGrid .reveal').forEach((el,i)=>
 (()=>{const c=document.getElementById('clipper'),t=document.getElementById('clipperTrail'),sndBtn=document.getElementById('clipperSoundBtn');if(!c)return;
 let muted=false;try{muted=localStorage.getItem('navalhaSomV2')==='off'}catch(e){}
 let actx=null,gain=null,srcNode=null,soundReady=false,soundLoading=false,gestured=false;
-const fallback=new Audio('img/maquina-som.mp3');fallback.loop=true;fallback.preload='auto';fallback.volume=0;fallback.setAttribute('playsinline','');
-const soundBytes=fetch('img/maquina-som.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).catch(()=>null);
+const fallback=new Audio();fallback.loop=true;fallback.preload='auto';fallback.volume=0;fallback.setAttribute('playsinline','');
+const soundBytes=Promise.resolve(null);
 function paintBtn(){if(!sndBtn)return;sndBtn.classList.toggle('muted',muted);sndBtn.setAttribute('aria-pressed',muted?'true':'false');sndBtn.setAttribute('aria-label',muted?'Ligar som da máquina':'Pausar som da máquina');sndBtn.dataset.state=muted?'off':(soundReady?'ready':'waiting')}
 paintBtn();
 function unlockSound(){gestured=true;if(muted)return;
