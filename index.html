@@ -1,0 +1,520 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAVALHA — Barbearia</title><meta name="description" content="Barbearia: cortes clássicos, fade, barba, navalha com toalha quente e produtos de cuidado masculino.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Archivo,Helvetica,Arial,sans-serif;background:#fff;color:#111;font-size:14px;line-height:1.6}
+img{display:block;width:100%;height:100%;object-fit:cover}button{font:inherit;cursor:pointer}
+/* HERO — só foto, telemóvel inteiro, sem escritas nem botões por cima */
+.hero{height:100svh;overflow:hidden;background:#111}
+.hero img{animation:slow 16s ease-in-out infinite alternate}
+@keyframes slow{from{transform:scale(1)}to{transform:scale(1.05)}}
+/* BARRA — depois do hero, como o original (Book / Shop) */
+.top{position:sticky;top:0;z-index:40;background:#fffffff2;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid #111}
+.logo{font-weight:600;letter-spacing:.34em;font-size:16px;text-align:center}
+.logo small{display:block;font-size:8px;letter-spacing:.5em;font-weight:500;margin-top:1px}
+.burger{background:#111;color:#fff;border:0;border-radius:999px;width:46px;height:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.burger span{display:block;width:17px;height:1.6px;background:#fff}
+.accbtn{background:#111;color:#fff;border:0;border-radius:999px;padding:9px 17px;font-size:12px;font-weight:600;letter-spacing:.08em}
+.intro{padding:52px 22px 8px;text-align:center}
+.intro h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(25px,6.4vw,44px);line-height:1.18;max-width:700px;margin:auto}
+.intro p{color:#d8c3c6;max-width:480px;margin:14px auto 24px}
+.btn{display:inline-block;background:linear-gradient(135deg,#262626,#000);color:#fff;border:0;border-radius:999px;padding:11px 26px;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #0003}
+.btn.ghost{background:#fff;color:#111;border:1.5px solid #111}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.strip{margin:44px 0 0;border-top:1px solid #111;border-bottom:1px solid #111;overflow:hidden;padding:11px 0;white-space:nowrap}
+.strip div{display:inline-block;animation:mar 28s linear infinite;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+@keyframes mar{to{transform:translateX(-50%)}}
+section{padding:58px 20px;max-width:1120px;margin:auto}
+.kicker{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:#777;text-align:center}
+h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(24px,5.6vw,38px);text-align:center;margin:8px 0 6px}
+.sub{text-align:center;color:#d8c3c6;max-width:480px;margin:0 auto 34px}
+/* SERVIÇOS — editorial alternado, sem cards em fila */
+.svc{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:center;padding:20px 0;border-top:1px solid #ddd;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;color:inherit}
+.svc:nth-child(even){grid-template-columns:1fr 1.15fr}
+.svc:nth-child(even) .ph{order:2}
+.svc .ph{aspect-ratio:4/3;overflow:hidden;background:#eee}
+.svc img{transition:transform .8s}.svc:hover img{transform:scale(1.04)}
+.svc h3{font-family:Fraunces,serif;font-weight:500;font-size:21px;margin:4px 0}
+.svc p{color:#d8c3c6;font-size:13px}
+.dur{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#888}
+.price{font-weight:600;margin-top:8px;font-size:15px}
+.svc .go{margin-top:12px}
+/* LOJA — coleção como o original: foto em fundo claro, nome e preço */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 16px}
+.card{background:transparent;border:0;text-align:center;padding:0;color:inherit}
+.card .ph{aspect-ratio:1/1;overflow:hidden;background:#f4f4f2}
+.card img{transition:transform .7s}.card:hover img{transform:scale(1.04)}
+.card h3{font-weight:500;font-size:14px;margin:12px 0 1px}
+.card p{color:#777;font-size:12px}.card .price{font-size:14px;margin-top:3px}
+/* VALE / CITAÇÃO / LOCAL — secções diferentes */
+.vale{display:grid;max-width:none;padding:0}
+.vale .ph{aspect-ratio:16/10}.vale .txt{background:#111;color:#fff;padding:48px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.vale h2{text-align:left}.vale p{color:#bbb;margin-bottom:22px;max-width:420px}
+.vale .btn{background:linear-gradient(135deg,#fff,#d9d9d9);color:#111}
+.quotes{text-align:center;border-top:1px solid #ddd;border-bottom:1px solid #ddd}
+.quotes blockquote{font-family:Fraunces,serif;font-size:clamp(19px,5vw,28px);line-height:1.4;max-width:680px;margin:0 auto 12px}
+.quotes span{font-size:10px;letter-spacing:.34em;color:#888;text-transform:uppercase}
+.loc{display:grid;gap:26px}.loc .ph{aspect-ratio:16/10;overflow:hidden}
+.info h3{font-family:Fraunces,serif;font-weight:500;font-size:20px;margin-bottom:8px}
+.info p{color:#d8c3c6;margin-bottom:6px}
+footer{background:#111;color:#aaa;padding:46px 22px;text-align:center;font-size:13px}
+footer .logo{color:#fff;margin-bottom:16px}
+footer nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+footer a{color:#aaa;text-decoration:none}footer a:hover{color:#fff}
+.drawer{position:fixed;inset:0;z-index:60;background:#0d0d0df5;color:#fff;padding:26px 24px;transform:translateX(100%);transition:.4s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer a{color:#fff;text-decoration:none;font-family:Fraunces,serif;font-size:27px;padding:11px 0;border-bottom:1px solid #ffffff26}
+.drawer .close{align-self:flex-end;background:none;border:1px solid #ffffff66;color:#fff;border-radius:999px;padding:8px 17px;font-size:12px;letter-spacing:.14em}
+.modal{position:fixed;inset:0;z-index:70;background:#000a;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92svh;overflow:auto;border-radius:18px 18px 0 0;padding:0 0 28px;animation:up .35s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .ph{aspect-ratio:16/10}.sheet .body{padding:22px}
+.sheet h3{font-family:Fraunces,serif;font-weight:500;font-size:24px;margin-bottom:6px}
+.sheet input,.sheet select,.sheet textarea{width:100%;padding:12px 14px;border:1px solid #ccc;border-radius:10px;margin:6px 0 12px;font:inherit;background:#fff}
+.sheet label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#c99aa0}
+.x{position:sticky;top:12px;float:right;margin:12px;background:#111;color:#fff;border:0;border-radius:999px;padding:8px 15px;z-index:2;font-size:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#111;color:#fff;padding:13px 20px;border-radius:999px;z-index:90;transition:.35s;font-size:13px;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(24px);transition:.8s}.reveal.in{opacity:1;transform:none}
+.hist{background:#f6f6f4;border-radius:12px;padding:14px;margin:10px 0;font-size:13px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}.vale{grid-template-columns:1fr 1fr}.vale .ph{aspect-ratio:auto;min-height:440px}.loc{grid-template-columns:1.2fr 1fr;align-items:center}.modal{align-items:center}.sheet{border-radius:18px}.svc{gap:36px}}
+
+/* ===== v3 amor: degradê vermelho escuro + preto absoluto, sem bordas, animação robusta ===== */
+body{background:
+ radial-gradient(110% 55% at 85% -5%,#7a0d18 0%,transparent 55%),
+ radial-gradient(90% 45% at 0% 38%,#4d060e 0%,transparent 55%),
+ radial-gradient(100% 50% at 100% 78%,#5c0811 0%,transparent 55%),
+ linear-gradient(180deg,#000 0%,#1c0206 22%,#000 48%,#240309 74%,#000 100%);
+ background-attachment:fixed;color:#f6ecec}
+::selection{background:#a31621;color:#fff}
+/* HERO interessante: foto HQ inteira, véu degradê, escritas animadas ao centro */
+.hero{position:relative;height:100svh;overflow:hidden;background:#000}
+.hero img{object-position:center 18%;animation:heroPan 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes heroPan{from{transform:translateY(0)}to{transform:translateY(-2.2%)}}
+.hero::after{content:"";position:absolute;inset:0;background:
+ radial-gradient(80% 46% at 50% 58%,transparent 0%,#00000059 72%,#000000b8 100%),
+ linear-gradient(180deg,#00000073 0%,transparent 26%,transparent 52%,#2b0005cc 86%,#000 100%),
+ linear-gradient(115deg,#5c081166,transparent 55%)}
+.heroTxt{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px;pointer-events:none}
+.heroTxt .kick{font-size:10px;letter-spacing:.55em;text-transform:uppercase;color:#ffb3ba;opacity:0;animation:riseIn .9s .25s cubic-bezier(.16,1,.3,1) forwards}
+.heroName{font-family:Fraunces,serif;font-weight:500;font-size:clamp(42px,11.2vw,104px);white-space:nowrap;line-height:1;letter-spacing:.14em;margin:14px 0 4px;color:#fff;text-shadow:0 18px 60px #000}
+.heroName span{display:inline-block;opacity:0;transform:translateY(46px) rotate(3deg);animation:letterIn .95s cubic-bezier(.16,1,.3,1) forwards}
+.heroName span:nth-child(1){animation-delay:.35s}.heroName span:nth-child(2){animation-delay:.45s}.heroName span:nth-child(3){animation-delay:.55s}.heroName span:nth-child(4){animation-delay:.65s}.heroName span:nth-child(5){animation-delay:.75s}.heroName span:nth-child(6){animation-delay:.85s}.heroName span:nth-child(7){animation-delay:.95s}
+@keyframes letterIn{to{opacity:1;transform:none}}
+.heroLine{height:2px;width:0;background:linear-gradient(90deg,transparent,#e5323e,#ffb3ba,#e5323e,transparent);animation:lineGrow 1.2s 1.15s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes lineGrow{to{width:min(300px,62vw)}}
+.heroSub{margin-top:16px;font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:#f3d9dc;opacity:0;animation:riseIn .9s 1.35s cubic-bezier(.16,1,.3,1) forwards}
+.heroWord{margin-top:26px;height:30px;overflow:hidden;font-family:Fraunces,serif;font-size:21px;color:#fff}
+.heroWord div{animation:wordCycle 9s cubic-bezier(.65,0,.25,1) infinite}
+.heroWord span{display:block;height:30px;line-height:30px}
+@keyframes wordCycle{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-30px)}50%,68%{transform:translateY(-60px)}75%,93%{transform:translateY(-90px)}100%{transform:translateY(-120px)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.scrollHint{position:absolute;left:50%;bottom:26px;z-index:3;transform:translateX(-50%);width:24px;height:40px;border-radius:999px;background:#ffffff14;backdrop-filter:blur(4px);display:flex;justify-content:center;padding-top:8px}
+.scrollHint i{width:4px;height:9px;border-radius:99px;background:#ff5a66;animation:hintDrop 1.7s ease-in-out infinite}
+@keyframes hintDrop{0%{transform:translateY(0);opacity:1}70%{transform:translateY(15px);opacity:0}100%{transform:translateY(0);opacity:0}}
+/* Barra/menu criativo: fixa, transparente no hero, degradê ao rolar */
+.top{position:fixed;left:0;right:0;top:0;z-index:50;background:linear-gradient(180deg,#0000008c,transparent);backdrop-filter:none;border:0;padding:16px 18px;transition:background .45s,padding .45s}
+.top.scrolled{background:linear-gradient(100deg,#2b0005f2,#000000f2 60%,#3d040bf2);backdrop-filter:blur(12px);padding:11px 18px}
+.logo{color:#fff;opacity:0;transform:translateY(-8px);transition:.45s}.top.scrolled .logo{opacity:1;transform:none}.logo small{color:#ff9aa3}
+.burger{width:auto;height:40px;padding:0 16px;flex-direction:row;gap:9px;background:linear-gradient(120deg,#8f1220,#2b0005);box-shadow:0 10px 28px #0009;overflow:hidden;position:relative}
+.burger b{font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.burger i{display:flex;flex-direction:column;gap:4px}
+.burger span{width:18px;background:#fff;transition:.4s}
+.burger span:nth-child(2){width:12px;background:#ff8b95}
+.burger:hover span{width:18px}
+.accbtn{background:#ffffff1a;backdrop-filter:blur(6px);height:40px;transition:.35s}
+.accbtn:hover{background:linear-gradient(120deg,#a31621,#2b0005);transform:translateY(-1px)}
+/* Secções no degradê, sem bordas */
+.intro{padding-top:64px}.intro p,.sub,.svc p,.card p,.info p{color:#d8c3c6}
+.kicker{color:#ff8b95}.dur{color:#c99aa0}
+.btn{background:linear-gradient(120deg,#b01828,#5c0811 55%,#1c0206);box-shadow:0 14px 34px #000a;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff38 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::after{transform:translateX(120%)}
+.btn.ghost{background:#ffffff12;color:#fff;border:0;backdrop-filter:blur(6px)}
+.strip{border:0;background:linear-gradient(90deg,transparent,#5c081180,transparent);color:#ffc4ca;padding:14px 0}
+.strip div{animation-duration:20s}
+.svc{border:0;padding:26px 0}
+.svc .ph,.card .ph,.vale .ph,.loc .ph{border-radius:18px;background:linear-gradient(150deg,#5c0811,#000);box-shadow:0 24px 54px #000b}
+.svc img,.card img{transition:filter .7s,opacity .7s}
+.svc:hover img,.card:hover img{transform:none;filter:brightness(1.1) saturate(1.08)}
+.svc .price,.card .price,.sheet .price{color:#ff8b95}
+.card .ph{background:radial-gradient(90% 90% at 50% 0%,#7a0d18,#000 78%)}
+.vale .txt{background:linear-gradient(150deg,#5c0811,#000 72%)}
+.vale p{color:#e3cdd0}.vale .btn{background:linear-gradient(120deg,#fff,#f0c9cd);color:#2b0005}
+.quotes{border:0;background:radial-gradient(80% 120% at 50% 50%,#5c081166,transparent 75%)}
+.quotes span{color:#ff8b95}
+footer{background:linear-gradient(180deg,transparent,#000 55%);color:#cbb}
+footer a{color:#d8c3c6}
+/* Menu criativo: ecrã inteiro degradê, números, entradas em cascata */
+.drawer{background:radial-gradient(110% 60% at 90% 0%,#8f1220 0%,transparent 55%),linear-gradient(165deg,#2b0005,#000 62%,#3d040b);transform:translateY(-102%);transition:transform .65s cubic-bezier(.76,0,.24,1);padding:92px 28px 30px}
+.drawer.open{transform:none}
+.drawer a{border:0;font-size:34px;padding:13px 0;display:flex;align-items:baseline;gap:16px;opacity:0;transform:translateY(28px)}
+.drawer.open a{animation:riseIn .7s cubic-bezier(.16,1,.3,1) forwards}
+.drawer.open a:nth-of-type(1){animation-delay:.15s}.drawer.open a:nth-of-type(2){animation-delay:.24s}.drawer.open a:nth-of-type(3){animation-delay:.33s}.drawer.open a:nth-of-type(4){animation-delay:.42s}.drawer.open a:nth-of-type(5){animation-delay:.51s}
+.drawer a em{font-family:Archivo,sans-serif;font-style:normal;font-size:11px;letter-spacing:.3em;color:#ff8b95}
+.drawer a:hover{color:#ffb3ba;letter-spacing:.02em}
+.drawer .close{position:absolute;top:20px;right:20px;border:0;background:linear-gradient(120deg,#b01828,#2b0005);padding:11px 19px}
+.drawer p{color:#d8c3c6!important}
+/* Folhas/admin no mesmo degradê */
+.modal{background:#000c;backdrop-filter:blur(5px)}
+.sheet{background:radial-gradient(100% 40% at 100% 0%,#5c0811,transparent 60%),linear-gradient(170deg,#1c0206,#000);color:#f6ecec}
+.sheet input,.sheet select,.sheet textarea{background:#ffffff10;border:0;color:#fff;border-radius:12px}
+.sheet select option{color:#111}
+.sheet label{color:#ff9aa3}
+.x{background:linear-gradient(120deg,#b01828,#2b0005)}
+.toast{background:linear-gradient(120deg,#8f1220,#000);box-shadow:0 16px 40px #000c}
+.hist{background:#ffffff10}
+/* Transições robustas de entrada */
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .95s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.svc.reveal .ph,.card.reveal .ph{clip-path:inset(0 0 100% 0 round 18px);transition:clip-path 1.05s cubic-bezier(.76,0,.24,1)}
+.svc.reveal.in .ph,.card.reveal.in .ph{clip-path:inset(0 0 0 0 round 18px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.heroName span,.heroTxt .kick,.heroSub,.drawer a{opacity:1;transform:none}.heroLine{width:min(300px,62vw)}}
+section{scroll-margin-top:92px}.hero img{object-position:center 22%}
+/* ===== v4 amor: vermelho só acento, fonte elegante menor, cards criativos, vídeo e espaço ===== */
+body{font-family:Manrope,Helvetica,Arial,sans-serif;background:radial-gradient(90% 40% at 100% 0%,#2a0207 0%,transparent 55%),radial-gradient(80% 35% at 0% 55%,#1c0104 0%,transparent 55%),linear-gradient(180deg,#000,#050505 45%,#000);color:#f2ecec;font-size:13.5px}
+h1,h2,h3,.heroName,.heroWord,.quotes blockquote,.drawer a{font-family:Marcellus,serif!important;font-style:normal!important;font-weight:400}
+.intro h1{font-size:clamp(22px,5.4vw,34px)}h2{font-size:clamp(21px,4.8vw,30px)}
+.svc h3{font-size:18px}.info h3{font-size:17px}.sheet h3{font-size:20px}.quotes blockquote{font-size:clamp(17px,4.4vw,23px)}
+.drawer a{font-size:26px}.drawer a em{font-family:Manrope,sans-serif;color:#c08a90}
+.kicker{color:#c08a90}.dur{color:#a98f92}.intro p,.sub,.svc p,.card p,.info p{color:#cfc4c5}
+.hero::after{background:linear-gradient(180deg,#00000040,transparent 30%,transparent 52%,#000000d9 88%,#000)}
+.heroTxt{justify-content:flex-end;padding-bottom:15svh}
+.heroName{font-size:clamp(34px,9vw,64px);letter-spacing:.22em}
+.heroLine{background:linear-gradient(90deg,transparent,#8f1220,#d9a7ab,transparent)}
+.heroSub{color:#e8d7d8;font-size:10px}.heroWord{font-size:17px;color:#f2ecec}
+.scrollHint i{background:#c08a90}
+.top.scrolled{background:linear-gradient(100deg,#0a0a0af2,#000000f2 70%,#170206f2)}
+.logo small{color:#c08a90}
+.burger{background:linear-gradient(120deg,#1a1a1a,#000);box-shadow:inset 0 0 0 1px #ffffff2e,0 10px 28px #0009}
+.burger span:nth-child(2){background:#c08a90}
+.accbtn:hover{background:#1a1a1a}
+.btn{background:linear-gradient(120deg,#262626,#000 70%);box-shadow:inset 0 0 0 1px #ffffff26,0 14px 34px #000a}
+.btn::after{background:linear-gradient(115deg,transparent 30%,#ffffff24 50%,transparent 70%)}
+.strip{background:linear-gradient(90deg,transparent,#ffffff0d,transparent);color:#d8c9ca}
+.svc .price,.card .price,.sheet .price{color:#e3b7bb}
+.svc .ph,.card .ph,.vale .ph,.loc .ph{background:linear-gradient(150deg,#171717,#000)}
+.card .ph{background:radial-gradient(90% 90% at 50% 0%,#1e1e1e,#000 78%)}
+.vale .txt{background:linear-gradient(150deg,#141414,#000 72%)}
+.quotes{background:radial-gradient(80% 120% at 50% 50%,#ffffff08,transparent 75%)}
+.quotes span{color:#c08a90}
+.drawer{background:radial-gradient(90% 45% at 100% 0%,#2a0207,transparent 55%),linear-gradient(165deg,#0a0a0a,#000 65%)}
+.drawer a:hover{color:#e3b7bb}
+.drawer .close,.x{background:#1a1a1a;box-shadow:inset 0 0 0 1px #ffffff2e}
+.sheet{background:radial-gradient(90% 35% at 100% 0%,#1c0104,transparent 60%),linear-gradient(170deg,#0d0d0d,#000)}
+.sheet label{color:#c08a90}.toast{background:#141414;box-shadow:inset 0 0 0 1px #ffffff26,0 16px 40px #000c}
+::selection{background:#5c0811}
+/* vídeo real */
+.videoBand{position:relative;margin:54px 0 0;overflow:hidden;background:#000}
+.videoBand video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.videoCap{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 20px;background:linear-gradient(180deg,transparent,#000000d9);pointer-events:none}
+.videoCap span{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:#d9a7ab}
+.videoCap p{font-family:Marcellus,serif;font-size:19px;margin-top:5px;max-width:420px}
+/* cards de serviços super criativos: formas e ritmos diferentes */
+#svcGrid{display:grid;gap:14px}
+.svc{position:relative;padding:0;overflow:hidden;border-radius:22px;background:linear-gradient(155deg,#151515,#050505 75%);box-shadow:inset 0 0 0 1px #ffffff14,0 22px 48px #000a;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.svc:active{transform:scale(.985)}
+.svc .num{position:absolute;top:10px;right:16px;z-index:2;font-family:Marcellus,serif;font-size:44px;line-height:1;color:#ffffff22}
+.svc .ph{border-radius:0;box-shadow:none;height:100%}
+.svc>span:last-child{padding:20px 20px 22px 4px}
+.svc:nth-child(even)>span:last-child{padding:20px 4px 22px 20px}
+.svc:nth-child(1){border-radius:120px 22px 22px 22px}.svc:nth-child(1) .ph{border-radius:120px 0 0 22px}
+.svc:nth-child(2){margin-left:26px;border-radius:22px 90px 22px 22px}.svc:nth-child(2) .ph{border-radius:0 90px 22px 0}
+.svc:nth-child(3){margin-right:26px}.svc:nth-child(3) .ph{clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.svc:nth-child(4) .ph{clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+.svc:nth-child(5){border-radius:22px 22px 90px 22px}.svc:nth-child(5) .ph{border-radius:22px 0 0 22px}
+.svc:nth-child(6){margin-left:18px;margin-right:18px;border-radius:90px}
+.svc .price{display:inline-block;padding:5px 13px;border-radius:999px;background:#ffffff10;box-shadow:inset 0 0 0 1px #ffffff1f}
+.svc .go{margin-left:8px;padding:9px 18px}
+.svc.reveal .ph{clip-path:none}
+/* produtos: arco, desfasados */
+.grid{gap:34px 16px}
+.card{position:relative;text-align:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.card:active{transform:scale(.97)}
+.card .num{position:absolute;top:12px;left:14px;z-index:2;font-family:Marcellus,serif;font-size:15px;color:#ffffffcc;text-shadow:0 2px 14px #000}
+.card .ph{border-radius:999px 999px 18px 18px;box-shadow:inset 0 0 0 1px #ffffff14,0 22px 44px #000a}
+.card:nth-child(even){transform:translateY(26px)}
+.card:nth-child(even):active{transform:translateY(26px) scale(.97)}
+.card h3{font-family:Marcellus,serif;font-size:16px;margin:14px 2px 1px}
+.card p{margin:0 2px}.card .price{margin-top:6px}
+.card.reveal .ph{clip-path:none}
+#loja{padding-bottom:92px}
+/* espaço físico: scroll horizontal contínuo sem pausar */
+.espScroll{display:flex;gap:14px;overflow:hidden;margin:0 -20px;padding:4px 0}
+.espScroll figure{flex:0 0 78%;max-width:520px;animation:espMove 34s linear infinite}
+.espScroll img{aspect-ratio:3/2;border-radius:20px}
+.espScroll figcaption{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#a98f92;padding:11px 4px 0}
+@keyframes espMove{to{transform:translateX(calc(-400% - 56px))}}
+.espAddr{text-align:center;color:#cfc4c5;margin-top:26px;font-size:13px}
+@media(prefers-reduced-motion:reduce){.espScroll figure{animation:none}.espScroll{overflow-x:auto}}
+
+html,body{overflow-x:clip}
+.hero{background:radial-gradient(90% 50% at 50% 32%,#1c0104,#000 70%)}
+.hero img{object-fit:contain;object-position:center 12%;animation:none}
+.hero::after{background:linear-gradient(180deg,#00000055,transparent 22%,transparent 58%,#000 82%)}
+.svc{grid-template-columns:1fr 1.08fr;gap:0}
+.svc:nth-child(even){grid-template-columns:1.08fr 1fr}
+.svc .ph{aspect-ratio:3/4;height:auto;min-height:100%}
+.svc>span:last-child{padding:20px 18px 22px}
+.svc:nth-child(even)>span:last-child{padding:20px 18px 22px}
+.svc .go{display:inline-block;margin:10px 0 0}
+.hero::before{content:"";position:absolute;inset:-40px;background:url('img/hero.webp') center/cover;filter:blur(34px) brightness(.32) saturate(.8)}
+.hero img{position:relative;z-index:1}
+
+/* máquina a sair ao arrastar a tela — só animação, resto intacto */
+#clipper{position:fixed;left:0;top:58%;z-index:55;width:168px;pointer-events:none;opacity:0;transform:translate(-200px,-50%);will-change:transform,opacity;filter:drop-shadow(0 22px 30px #000d)}
+#clipper img{width:100%;height:auto;object-fit:contain;animation:clipBuzz .07s linear infinite alternate}
+@keyframes clipBuzz{from{transform:translateX(-.7px)}to{transform:translateX(.7px)}}
+#clipperTrail{position:fixed;left:0;top:58%;z-index:54;height:3px;width:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#d9a7ab,#8f1220,transparent);border-radius:99px;box-shadow:0 0 18px #8f1220aa;transform:translateY(34px)}
+.hairBit{position:fixed;z-index:54;width:7px;height:2px;border-radius:99px;background:#e8d7d8;pointer-events:none;opacity:.95}
+@media(prefers-reduced-motion:reduce){#clipper,#clipperTrail{display:none}}
+/* som discreto da máquina + pausa */
+#clipperSoundBtn{position:fixed;right:16px;bottom:18px;z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff2e;background:#00000066;color:#f3e7e8;backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;opacity:.72;transition:.3s;padding:0}
+#clipperSoundBtn:active{transform:scale(.94)}#clipperSoundBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#clipperSoundBtn .waves{opacity:1;transition:.25s}#clipperSoundBtn.muted{opacity:.5}#clipperSoundBtn.muted .waves{opacity:0}#clipperSoundBtn .slash{opacity:0;transition:.25s}#clipperSoundBtn.muted .slash{opacity:1}
+</style></head><body><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="media-1.js"></script><script src="media-2.js"></script><script src="media-3.js"></script><script src="media-4.js"></script><script src="img-swap.js"></script>
+
+<div class="hero"><img src="img/hero.webp" alt="Fotografia real de cliente negro com fade e barba desenhados">
+<div class="heroTxt"><div class="heroName" aria-label="NAVALHA"><span>N</span><span>A</span><span>V</span><span>A</span><span>L</span><span>H</span><span>A</span></div>
+<div class="heroLine"></div><p class="heroSub">Corte · Barba · Presença</p>
+<div class="heroWord"><div><span>Corte clássico</span><span>Fade limpo</span><span>Barba desenhada</span><span>Navalha e toalha quente</span><span>Corte clássico</span></div></div></div>
+<div class="scrollHint" aria-hidden="true"><i></i></div></div>
+
+<header class="top">
+<button class="burger" onclick="openMenu()" aria-label="Menu"><b>Menu</b><i><span></span><span></span><span></span></i></button>
+<div class="logo">NAVALHA<small>BARBEARIA</small></div>
+<button class="accbtn" id="accBtn" onclick="openAccount()">Entrar</button>
+</header>
+
+<div class="intro reveal"><h1>Barbearia clássica, produtos de qualidade.</h1>
+<p>Cortes, barba e navalha com hora marcada. Reserve a cadeira ou leve os produtos para casa.</p>
+<div class="row"><button class="btn" onclick="go('servicos')">Reservar</button><button class="btn ghost" onclick="go('loja')">Loja</button></div></div>
+
+<div class="strip"><div>Corte clássico &nbsp;·&nbsp; Fade &nbsp;·&nbsp; Barba &nbsp;·&nbsp; Navalha com toalha quente &nbsp;·&nbsp; Vale oferta &nbsp;·&nbsp; Corte clássico &nbsp;·&nbsp; Fade &nbsp;·&nbsp; Barba &nbsp;·&nbsp; Navalha com toalha quente &nbsp;·&nbsp; Vale oferta &nbsp;·&nbsp; </div></div>
+
+<div class="videoBand reveal"><video autoplay muted loop playsinline preload="auto" poster="img/video-poster.jpg" data-vid="img/vid-00,img/vid-01,img/vid-02,img/vid-03,img/vid-04,img/vid-05,img/vid-06,img/vid-07" aria-label="Vídeo real de barbeiro a aparar a barba de um cliente"></video><div class="videoCap"><span>Na cadeira</span><p>Navalha, máquina e toalha quente — o ritual NAVALHA.</p></div></div>
+<section id="servicos"><p class="kicker">Reservar</p><h2>Serviços</h2>
+<p class="sub">Toque num serviço para ver os detalhes e reservar. A reserva pede início de sessão.</p>
+<div id="svcGrid"></div></section>
+
+<section id="loja"><p class="kicker">Loja</p><h2>A coleção NAVALHA</h2>
+<p class="sub">Cabelo e barba, para manter o corte em casa. Toque para ver detalhes e encomendar.</p>
+<div class="grid" id="prodGrid"></div></section>
+
+<div class="vale reveal"><div class="ph"><img src="img/interior.jpg" alt="Interior da barbearia, cadeiras clássicas"></div>
+<div class="txt"><p class="kicker" style="text-align:left;color:#c99aa0">Vale oferta</p>
+<h2>Ofereça um corte.</h2>
+<p>Vale de 1.000 MT para usar em qualquer serviço na loja. Válido por 6 meses.</p>
+<button class="btn" onclick="detail('prod','vale')">Comprar vale — 1.000 MT</button></div></div>
+
+<section class="quotes reveal"><blockquote>“O corte que não parece que acabou de sair da barbearia. Parece simplesmente certo.”</blockquote><span>Clientes NAVALHA</span></section>
+
+<section id="espaco"><p class="kicker">O espaço</p><h2>Conheça a barbearia</h2>
+<p class="sub">Cadeiras clássicas, espelhos grandes e luz natural. Av. Julius Nyerere, nº 1234 · Polana, Maputo.</p>
+<div class="espScroll"><figure><img src="img/espaco1.webp" alt="Interior da barbearia com cadeiras clássicas" loading="lazy"><figcaption>As cadeiras</figcaption></figure><figure><img src="img/espaco2.webp" alt="Espelhos e bancada da barbearia" loading="lazy"><figcaption>Espelhos e bancada</figcaption></figure><figure><img src="img/espaco3.webp" alt="Fila de cadeiras e espelhos redondos" loading="lazy"><figcaption>O salão</figcaption></figure><figure><img src="img/interior.jpg" alt="Interior da barbearia" loading="lazy"><figcaption>Detalhe</figcaption></figure><figure><img src="img/espaco1.webp" alt="" loading="lazy"><figcaption>As cadeiras</figcaption></figure><figure><img src="img/espaco2.webp" alt="" loading="lazy"><figcaption>Espelhos e bancada</figcaption></figure><figure><img src="img/espaco3.webp" alt="" loading="lazy"><figcaption>O salão</figcaption></figure><figure><img src="img/interior.jpg" alt="" loading="lazy"><figcaption>Detalhe</figcaption></figure></div>
+<p class="espAddr">Av. Julius Nyerere, nº 1234 · Polana, Maputo &nbsp;·&nbsp; Seg–Sex 09h–20h · Sáb 09h–19h · Dom 10h–17h</p></section>
+
+<section id="sobre"><p class="kicker">Sobre</p><h2>Sobre a NAVALHA</h2>
+<p class="sub">Hora marcada, barbeiros experientes em cabelo crespo, fades, barba e navalha. Preços claros, sem surpresas.</p>
+<div class="loc"><div class="ph"><img src="img/sobre.webp" alt="Barbeiro a aparar a barba de um cliente"></div>
+<div class="info"><h3>Horário</h3><p>Segunda a sexta: 09h00 – 20h00</p><p>Sábado: 09h00 – 19h00</p><p>Domingo: 10h00 – 17h00</p>
+<h3 style="margin-top:22px">Como funciona</h3><p>1. Crie a sua conta.</p><p>2. Escolha o serviço, o dia e a hora.</p><p>3. Chegue 5 minutos antes. Pagamento na loja ou por M-Pesa/e-Mola.</p></div></div></section>
+
+<section id="contacto"><p class="kicker">Contacto</p><h2>Visite-nos</h2>
+<div class="loc"><div class="info"><h3>Endereço</h3><p>Av. Julius Nyerere, nº 1234<br>Polana, Maputo</p>
+<h3 style="margin-top:20px">Contacto</h3><p>Reservas e mensagens pela sua conta, no chat da NAVALHA.</p>
+<p style="margin-top:18px"><button class="btn" onclick="go('servicos')">Reservar agora</button></p></div>
+<div class="ph"><img src="img/espaco2.webp" alt="Espelhos e bancada da barbearia NAVALHA"></div></div></section>
+
+<footer><div class="logo">NAVALHA<small>BARBEARIA</small></div>
+<nav><a href="#servicos">Serviços</a><a href="#loja">Loja</a><a href="#espaco">O espaço</a><a href="#sobre">Sobre</a><a href="#contacto">Contacto</a><a href="#" onclick="openAccount();return false">A minha conta</a></nav>
+<p>Av. Julius Nyerere, nº 1234 · Polana, Maputo<br>Seg–Sex 09h–20h · Sáb 09h–19h · Dom 10h–17h</p>
+<p style="margin-top:14px"><a href="#" onclick="openAdmin();return false">Área da equipa</a> · <a href="#" onclick="showDoc('priv');return false">Privacidade</a> · <a href="#" onclick="showDoc('terms');return false">Termos</a></p></footer>
+
+<nav class="drawer" id="drawer"><button class="close" onclick="closeMenu()">Fechar</button>
+<a href="#servicos" onclick="closeMenu()"><em>01</em>Reservar</a><a href="#loja" onclick="closeMenu()"><em>02</em>Loja</a>
+<a href="#espaco" onclick="closeMenu()"><em>03</em>O espaço</a><a href="#sobre" onclick="closeMenu()"><em>04</em>Sobre</a><a href="#contacto" onclick="closeMenu()"><em>05</em>Contacto</a>
+<a href="#" onclick="closeMenu();openAccount();return false"><em>06</em>A minha conta</a>
+<p style="margin-top:auto;color:#c99aa0;font-size:13px">Av. Julius Nyerere, nº 1234 · Polana, Maputo<br>Seg–Sex 09h–20h · Sáb 09h–19h · Dom 10h–17h</p></nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const fmt=n=>n.toLocaleString('pt-MZ')+' MT';
+const services=[
+{id:'classico',name:'Corte clássico',price:450,dur:'40 min',img:'img/classico.webp',desc:'Consulta, lavagem, corte à tesoura e máquina, acabamento e finalização.',inc:'Lavagem · Corte · Acabamento'},
+{id:'fade',name:'Fade / degradê',price:400,dur:'35 min',img:'img/fade.webp',desc:'Degradê limpo nas laterais e atrás, linha definida e acabamento à navalha.',inc:'Degradê · Linha · Acabamento'},
+{id:'barba',name:'Barba',price:250,dur:'25 min',img:'img/barba.webp',desc:'Desenho e aparo da barba, contorno limpo e óleo de barba no final.',inc:'Desenho · Aparo · Óleo'},
+{id:'navalha',name:'Navalha com toalha quente',price:500,dur:'45 min',img:'img/barba.webp',desc:'Barbear clássico à navalha com toalha quente, espuma e bálsamo calmante.',inc:'Toalha quente · Navalha · Bálsamo'},
+{id:'combo',name:'Corte + barba',price:650,dur:'60 min',img:'img/combo.webp',desc:'O serviço completo: corte, barba desenhada, lavagem e finalização.',inc:'Corte · Barba · Lavagem'},
+{id:'crianca',name:'Corte criança',price:250,dur:'30 min',img:'img/crianca.jpg',desc:'Corte calmo e paciente para crianças, com acabamento limpo.',inc:'Corte · Acabamento'}];
+const products=[
+{id:'pomada',name:'Pomada mate',price:850,img:'img/pomada.jpg',desc:'Fixação média com acabamento mate, sem brilho. 100 ml.',inc:'100 ml · Fixação média'},
+{id:'oleo',name:'Óleo de barba',price:750,img:'img/oleo.jpg',desc:'Amacia a barba e hidrata a pele por baixo. 30 ml.',inc:'30 ml · Uso diário'},
+{id:'champo',name:'Champô diário',price:650,img:'img/champo.jpg',desc:'Limpeza suave para uso diário, sem ressecar. 250 ml.',inc:'250 ml · Uso diário'},
+{id:'creme',name:'Creme de pentear',price:700,img:'img/creme.jpg',desc:'Define e controla o cabelo crespo sem pesar. 100 ml.',inc:'100 ml · Definição leve'},
+{id:'balsamo',name:'Bálsamo de barba',price:680,img:'img/balsamo.jpg',desc:'Modela a barba e reduz o frizz ao longo do dia. 60 g.',inc:'60 g · Modelação'},
+{id:'vale',name:'Vale oferta',price:1000,img:'img/interior.jpg',desc:'Vale para usar em serviços na loja. Válido por 6 meses.',inc:'Serviços na loja · 6 meses'}];
+let user=JSON.parse(localStorage.getItem('nav_user')||'null');
+let pending=null;
+const $=id=>document.getElementById(id);
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function openMenu(){$('drawer').classList.add('open')} function closeMenu(){$('drawer').classList.remove('open')}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
+$('svcGrid').innerHTML=services.map((s,i)=>`<button class="svc card reveal" onclick="detail('svc','${s.id}')"><span class="num">0${i+1}</span><span class="ph"><img src="${s.img}" alt="${s.name}" loading="lazy"></span><span><span class="dur">${s.dur}</span><h3>${s.name}</h3><p>${s.inc}</p><p class="price">${fmt(s.price)}</p><span class="btn go">Reservar</span></span></button>`).join('');
+$('prodGrid').innerHTML=products.map((p,i)=>`<button class="card reveal" onclick="detail('prod','${p.id}')"><span class="num">0${i+1}</span><span class="ph" style="display:block"><img src="${p.img}" alt="${p.name}" loading="lazy"></span><h3>${p.name}</h3><p>${p.inc}</p><p class="price">${fmt(p.price)}</p></button>`).join('');
+function openSheet(html){$('sheet').innerHTML=`<button class="x" onclick="closeSheet()">Fechar</button>`+html;$('modal').classList.add('open')}
+function closeSheet(){$('modal').classList.remove('open')}
+$('modal').onclick=e=>{if(e.target.id==='modal')closeSheet()};
+function detail(kind,id){const it=(kind==='svc'?services:products).find(x=>x.id===id);
+ openSheet(`<div class="ph"><img src="${it.img}" alt="${it.name}"></div><div class="body">
+ ${it.dur?`<p class="dur">${it.dur}</p>`:''}<h3>${it.name}</h3><p style="color:#d8c3c6">${it.desc}</p>
+ <p style="margin:12px 0"><strong>Inclui:</strong> ${it.inc}</p><p class="price" style="font-size:19px">${fmt(it.price)}</p>
+ <p style="margin-top:18px"><button class="btn" onclick="startFlow('${kind}','${it.id}')">${kind==='svc'?'Reservar este serviço':'Encomendar'}</button></p></div>`)}
+function startFlow(kind,id){if(!user){pending=()=>flow(kind,id);openAccount('Entre ou crie conta para continuar.');return}flow(kind,id)}
+function flow(kind,id){const it=(kind==='svc'?services:products).find(x=>x.id===id);
+ if(kind==='svc'){const today=new Date().toISOString().slice(0,10);
+  openSheet(`<div class="body"><h3>Reservar — ${it.name}</h3><p style="color:#d8c3c6;margin-bottom:14px">${it.dur} · ${fmt(it.price)} · Av. Julius Nyerere, nº 1234, Polana</p>
+  <label>Dia</label><input type="date" id="fDate" min="${today}" value="${today}">
+  <label>Hora</label><select id="fTime">${['09:00','10:00','11:00','12:00','14:00','15:00','16:00','17:00','18:00','19:00'].map(h=>`<option>${h}</option>`).join('')}</select>
+  <label>Barbeiro</label><select id="fBarber"><option>Sem preferência</option><option>Carlos</option><option>Edson</option><option>Mário</option></select>
+  <label>Nota (opcional)</label><textarea id="fNote" rows="2" placeholder="Ex.: degradê baixo"></textarea>
+  <button class="btn" style="width:100%" onclick="saveBooking('${it.id}')">Confirmar reserva</button></div>`)}
+ else{openSheet(`<div class="body"><h3>Encomendar — ${it.name}</h3><p style="color:#d8c3c6;margin-bottom:14px">${fmt(it.price)} · Levantamento na loja ou entrega em Maputo/Matola.</p>
+  <label>Quantidade</label><input type="number" id="fQty" value="1" min="1" max="10">
+  <label>Entrega</label><select id="fDel"><option>Levantar na loja</option><option>Entrega — Maputo (150 MT)</option><option>Entrega — Matola (250 MT)</option></select>
+  <label>Telefone para pagamento M-Pesa/e-Mola</label><input id="fPhone" inputmode="tel" placeholder="84 / 85 / 86 / 87 …">
+  <button class="btn" style="width:100%" onclick="saveOrder('${it.id}')">Confirmar encomenda</button>
+  <p style="font-size:12px;color:#c99aa0;margin-top:10px">Receberá o pedido de confirmação com PIN no seu telemóvel.</p></div>`)}}
+function records(){return JSON.parse(localStorage.getItem('nav_records')||'[]')}
+function pushRecord(r){const a=records();a.unshift(r);localStorage.setItem('nav_records',JSON.stringify(a))}
+function saveBooking(id){const it=services.find(x=>x.id===id);const d=$('fDate').value,t=$('fTime').value;
+ if(!d)return toast('Escolha o dia.');
+ pushRecord({type:'Reserva',item:it.name,price:it.price,when:d+' às '+t,who:user.email,barber:$('fBarber').value,note:$('fNote').value});
+ closeSheet();toast(`Reserva confirmada: ${it.name}, ${d} às ${t}.`)}
+function saveOrder(id){const it=products.find(x=>x.id===id);const q=Math.max(1,+$('fQty').value||1);
+ if($('fPhone').value.replace(/\D/g,'').length<9)return toast('Indique um número válido.');
+ const del=$('fDel').value.includes('Matola')?250:$('fDel').value.includes('Maputo')?150:0;
+ pushRecord({type:'Encomenda',item:`${it.name} × ${q}`,price:it.price*q+del,when:new Date().toLocaleString('pt-MZ'),who:user.email,del:$('fDel').value});
+ closeSheet();toast('Encomenda registada. Confirme com o PIN no telemóvel.')}
+function refreshAcc(){$('accBtn').textContent=user?('Olá, '+user.name.split(' ')[0]):'Entrar'}
+function openAccount(msg){if(user){const mine=records().filter(r=>r.who===user.email);
+  openSheet(`<div class="body"><h3>A minha conta</h3><p style="color:#d8c3c6">${user.name} · ${user.email}</p>
+  <h3 style="font-size:18px;margin-top:20px">Reservas e encomendas</h3>
+  ${mine.length?mine.map(r=>`<div class="hist"><strong>${r.type} — ${r.item}</strong><br>${r.when} · ${fmt(r.price)}</div>`).join(''):'<p style="color:#d8c3c6">Ainda não tem reservas nem encomendas.</p>'}
+  <p style="margin-top:16px"><button class="btn ghost" onclick="logout()">Sair</button></p></div>`);return}
+ openSheet(`<div class="body"><h3>Entrar / criar conta</h3>${msg?`<p style="color:#d8c3c6;margin-bottom:10px">${msg}</p>`:''}
+ <label>Nome</label><input id="aName" placeholder="O seu nome">
+ <label>E-mail</label><input id="aEmail" type="email" placeholder="nome@email.com">
+ <label>Senha</label><input id="aPass" type="password" placeholder="••••••••">
+ <button class="btn" style="width:100%" onclick="login()">Continuar</button></div>`)}
+function login(){const name=$('aName').value.trim(),email=$('aEmail').value.trim();
+ if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||$('aPass').value.length<4)return toast('Preencha nome, e-mail válido e senha (mín. 4).');
+ user={name,email};localStorage.setItem('nav_user',JSON.stringify(user));refreshAcc();closeSheet();toast('Bem-vindo, '+name.split(' ')[0]+'.');
+ if(pending){const p=pending;pending=null;p()}}
+function logout(){user=null;localStorage.removeItem('nav_user');refreshAcc();closeSheet();toast('Sessão terminada.')}
+function openAdmin(){openSheet(`<div class="body"><h3>Área da equipa</h3><p style="color:#d8c3c6;margin-bottom:12px">Acesso protegido. Indique o código da equipa.</p>
+ <label>Código</label><input id="admCode" type="password" placeholder="Código da equipa">
+ <button class="btn" style="width:100%" onclick="adminIn()">Entrar</button></div>`)}
+function adminIn(){if($('admCode').value!=='')return toast('Código incorreto.');
+ const a=records();openSheet(`<div class="body"><h3>Reservas e encomendas</h3>
+ ${a.length?a.map(r=>`<div class="hist"><strong>${r.type} — ${r.item}</strong><br>${r.when} · ${fmt(r.price)}<br><span style="color:#c99aa0">${r.who}${r.barber?' · '+r.barber:''}${r.del?' · '+r.del:''}</span></div>`).join(''):'<p style="color:#d8c3c6">Sem registos ainda.</p>'}</div>`)}
+function showDoc(k){openSheet(`<div class="body"><h3>${k==='priv'?'Privacidade':'Termos'}</h3>
+ <p style="color:#d8c3c6">${k==='priv'?'Guardamos apenas os dados necessários para reservas e encomendas: nome, e-mail, telefone e histórico. Não vendemos os seus dados. Pode pedir a remoção a qualquer momento pelo contacto da loja.':'Reservas podem ser canceladas até 2 horas antes sem custo. Encomendas pagas por M-Pesa/e-Mola são preparadas após confirmação. Vales oferta são válidos por 6 meses e não são reembolsáveis em dinheiro.'}</p></div>`)}
+refreshAcc();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+addEventListener('scroll',()=>document.querySelector('.top').classList.toggle('scrolled',scrollY>innerHeight*.72),{passive:true});
+document.querySelectorAll('#svcGrid .reveal,#prodGrid .reveal').forEach((el,i)=>el.style.transitionDelay=(i%3)*0.09+'s');
+</script><script>(async()=>{const v=document.querySelector('video[data-vid]');if(!v)return;try{const bufs=await Promise.all(v.dataset.vid.split(',').map(u=>fetch(u).then(r=>r.arrayBuffer())));v.src=URL.createObjectURL(new Blob(bufs,{type:'video/mp4'}));v.play().catch(()=>{})}catch(e){}})();</script>
+<div id="clipperTrail" aria-hidden="true"></div>
+<button id="clipperSoundBtn" type="button" aria-label="Pausar som da máquina" aria-pressed="false" title="Som da máquina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path class="waves" d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/><path class="slash" d="M4 4l16 16"/></svg></button>
+<div id="clipper" aria-hidden="true"><img src="img/maquina-real.png" alt=""></div>
+<script>
+(()=>{const c=document.getElementById('clipper'),t=document.getElementById('clipperTrail'),sndBtn=document.getElementById('clipperSoundBtn');if(!c)return;
+let muted=false;try{muted=localStorage.getItem('navalhaSomV2')==='off'}catch(e){}
+let actx=null,gain=null,srcNode=null,soundReady=false,soundLoading=false,gestured=false;
+const fallback=new Audio('img/maquina-som.mp3');fallback.loop=true;fallback.preload='auto';fallback.volume=0;fallback.setAttribute('playsinline','');
+const soundBytes=fetch('img/maquina-som.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).catch(()=>null);
+function paintBtn(){if(!sndBtn)return;sndBtn.classList.toggle('muted',muted);sndBtn.setAttribute('aria-pressed',muted?'true':'false');sndBtn.setAttribute('aria-label',muted?'Ligar som da máquina':'Pausar som da máquina');sndBtn.dataset.state=muted?'off':(soundReady?'ready':'waiting')}
+paintBtn();
+function unlockSound(){gestured=true;if(muted)return;
+try{fallback.play().catch(e=>{if(sndBtn)sndBtn.dataset.fallbackError=e.name});setTimeout(()=>{if(muted||!sndBtn||sndBtn.dataset.level==='0')fallback.pause()},900);
+actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+if(actx.state==='suspended')actx.resume();
+const silent=actx.createBuffer(1,1,22050),s=actx.createBufferSource();s.buffer=silent;s.connect(actx.destination);s.start(0);
+initSound()}catch(e){if(sndBtn)sndBtn.dataset.state='error'}}
+async function initSound(){if(soundReady||soundLoading||muted||!actx)return;soundLoading=true;try{
+if(actx.state==='suspended')actx.resume();
+const buf=await soundBytes;if(!buf)throw new Error('sem som');
+const audio=await actx.decodeAudioData(buf.slice(0));
+gain=actx.createGain();gain.gain.value=0;gain.connect(actx.destination);
+srcNode=actx.createBufferSource();srcNode.buffer=audio;srcNode.loop=true;srcNode.connect(gain);srcNode.start();
+soundReady=true;paintBtn()}catch(e){if(sndBtn)sndBtn.dataset.state='error'}soundLoading=false}
+function setSoundLevel(v){const level=muted?0:v;
+if(sndBtn){sndBtn.dataset.level=String(Math.round(level*100));sndBtn.dataset.ctx=actx?actx.state:'none';sndBtn.dataset.fallback=fallback.paused?'paused':'playing'}
+if(level<=0){fallback.volume=0;if(!fallback.paused)fallback.pause()}
+else if(actx&&actx.state==='running'){if(!fallback.paused)fallback.pause()}
+else if(gestured){fallback.volume=Math.min(.2,level);if(fallback.paused)fallback.play().catch(e=>{if(sndBtn)sndBtn.dataset.fallbackError=e.name})}
+if(!soundReady||!actx||!gain)return;if(actx.state==='suspended'&&gestured&&!muted)actx.resume();
+const now=actx.currentTime;gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(actx.state==='running'?level:0,now,level>0?.04:.1)}
+if(sndBtn)sndBtn.addEventListener('click',()=>{muted=!muted;try{localStorage.setItem('navalhaSomV2',muted?'off':'on')}catch(e){}paintBtn();
+if(muted)setSoundLevel(0);else{unlockSound();showUntil=performance.now()+1200;if(!raf)raf=requestAnimationFrame(frame)}});
+['pointerdown','touchstart','click','keydown'].forEach(ev=>addEventListener(ev,unlockSound,{passive:true}));
+let last=scrollY,prog=0,vel=0,raf=0,idle=0,dir=1,showUntil=0;
+function spawnHair(x,y){for(let i=0;i<3;i++){const h=document.createElement('i');h.className='hairBit';
+h.style.left=x+'px';h.style.top=y+'px';document.body.appendChild(h);
+const dx=(Math.random()*70-35),dy=34+Math.random()*54,rot=Math.random()*260-130;
+h.animate([{transform:'translate(0,0) rotate(0deg)',opacity:.95},{transform:`translate(${dx}px,${dy}px) rotate(${rot}deg)`,opacity:0}],{duration:650+Math.random()*450,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>h.remove();}}
+function frame(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+prog+=((scrollY/max)-prog)*.14;vel*=.86;
+const w=innerWidth,x=-200+prog*(w+230),bob=Math.sin(performance.now()/90)*7*(1+Math.min(2,Math.abs(vel)/18));
+const rot=(dir>0?-5:5)+Math.max(-10,Math.min(10,vel*.35));
+c.style.opacity=performance.now()<showUntil?1:Math.min(1,Math.abs(vel)/3);t.style.opacity=c.style.opacity*.85;
+setSoundLevel(performance.now()<showUntil?Math.min(.2,.1+Math.abs(vel)*.006):0);
+c.style.transform=`translate(${x}px,-50%) translateY(${bob}px) rotate(${rot}deg) scaleX(${-dir})`;
+t.style.width=Math.max(0,x+70)+'px';
+if(Math.abs(vel)>9&&Math.random()<.55)spawnHair(x+(dir>0?152:16),innerHeight*.58-62);
+if(performance.now()<showUntil||Math.abs(vel)>.25||Math.abs((scrollY/max)-prog)>.002)raf=requestAnimationFrame(frame);
+else{c.style.opacity=0;t.style.opacity=0;setSoundLevel(0);raf=0}}
+addEventListener('scroll',()=>{if(gestured&&!muted){if(actx&&actx.state==='suspended')actx.resume();initSound()}const y=scrollY,d=y-last;last=y;if(d)dir=d>0?1:-1;vel=vel*.55+d*.45;showUntil=performance.now()+1100;
+clearTimeout(idle);idle=setTimeout(()=>{vel=0},140);if(!raf)raf=requestAnimationFrame(frame)},{passive:true});})();
+</script>
+<script src="supabase.js"></script><script src="funcional.js"></script>
+<!-- chat-sem-tapar: chat só após conta; painel não esconde botões do site -->
+<style id="chat-sem-tapar-css">
+.modal.chat-mode,.overlay.chat-mode,#ov.chat-mode{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important;align-items:flex-end!important;padding:0 10px 10px!important}
+.modal.chat-mode>.sheet,.overlay.chat-mode>.sheet,#ov.chat-mode>.sheet{pointer-events:auto!important;max-height:min(68svh,620px)!important;width:min(620px,100%)!important}
+.sheet.chat-mode{max-height:min(68svh,620px)!important}
+.sheet.chat-mode.on{top:auto!important;bottom:10px!important;left:50%!important;right:auto!important;transform:translate(-50%,0)!important;width:min(620px,calc(100vw - 20px))!important}
+#scrim.chat-mode,.scrim.chat-mode{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important;opacity:0!important}
+</style>
+<script id="chat-sem-tapar-js">
+(function(){
+ var SEL='#chatlog,#chatBox,#chatHist,#chatTxtNav,#chatTexto,#chatForm,#msText';
+ function vis(el){return !!(el&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden')}
+ function sync(){
+  var found=null;
+  document.querySelectorAll(SEL).forEach(function(el){
+   if(found||!vis(el))return;
+   var box=el.closest('.modal,.overlay,#ov,.sheet,#sheet,#modal,#contactSheet');
+   if(!box)return;
+   if(box.classList.contains('sheet')&&!box.classList.contains('on')&&box.id==='contactSheet')return;
+   found=box;
+  });
+  document.querySelectorAll('.chat-mode').forEach(function(el){if(el!==found&&el.id!=='scrim')el.classList.remove('chat-mode')});
+  var scrim=document.getElementById('scrim');
+  if(found){found.classList.add('chat-mode');if(scrim)scrim.classList.add('chat-mode');document.body.style.overflow='';}
+  else if(scrim)scrim.classList.remove('chat-mode');
+ }
+ new MutationObserver(sync).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
+ document.addEventListener('click',function(){setTimeout(sync,60);setTimeout(sync,450)},true);
+ sync();
+})();
+</script>
+</body></html>
